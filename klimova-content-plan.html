@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Контент-план · Наталия Климова · Май 2026</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a0f; font-family: Georgia, serif; color: #e8e3d8; }
+  button { font-family: Georgia, serif; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState } = React;
+
+const posts = [
+  { date: "4 мая", day: "вс", title: "1 серия сериала «ДОМ»", tags: ["сериал"], week: 1 },
+  { date: "5 мая", day: "пн", title: "Топ-5 моих любимых стран", tags: ["путешествия", "лид-магнит"], note: "Лид-магнит: фразы на английском для путешествия", week: 1 },
+  { date: "6 мая", day: "вт", title: "Как коучинг повлиял на работу моего бизнеса?", tags: ["коучинг"], week: 1 },
+  { date: "7 мая", day: "ср", title: "2 серия сериала «ДОМ»", tags: ["сериал"], week: 1 },
+  { date: "7 мая", day: "ср", title: "Пост-карусель «Оцениваю свои решения в жизни»", tags: ["карусель", "личное"], week: 1 },
+  { date: "8 мая", day: "чт", title: "Про Сингапур", tags: ["путешествия"], week: 1 },
+  { date: "10 мая", day: "сб", title: "3 серия сериала «ДОМ»", tags: ["сериал"], week: 2 },
+  { date: "11 мая", day: "вс", title: "Оцениваю страны, в которых я была в 2026 году", tags: ["путешествия", "лид-магнит"], week: 2 },
+  { date: "12 мая", day: "пн", title: "«ТАЙНЫ ФАРМАЦЕВТИКИ»", tags: ["фарма"], week: 2 },
+  { date: "12 мая", day: "пн", title: "VLOG: один день из жизни", tags: ["влог", "личное"], week: 2 },
+  { date: "13 мая", day: "вт", title: "4 серия сериала «ДОМ»", tags: ["сериал"], week: 2 },
+  { date: "14 мая", day: "ср", title: "Сколько стоит день из жизни семьи в Таиланде", tags: ["таиланд", "семья"], week: 2 },
+  { date: "15 мая", day: "чт", title: "5 серия сериала «ДОМ»", tags: ["сериал"], week: 2 },
+  { date: "16 мая", day: "пт", title: "Заменит ли ИИ переводчиков?", tags: ["мнение"], week: 3 },
+  { date: "17 мая", day: "сб", title: "3 фишки из коучинга, которые перевернули мою жизнь", tags: ["коучинг"], week: 3 },
+  { date: "18 мая", day: "вс", title: "6 серия сериала «ДОМ»", tags: ["сериал"], week: 3 },
+  { date: "19 мая", day: "пн", title: "Про школу Ромы в Таиланде", tags: ["таиланд", "семья"], week: 3 },
+  { date: "20 мая", day: "вт", title: "«ТАЙНЫ ФАРМАЦЕВТИКИ»", tags: ["фарма"], week: 3 },
+  { date: "21 мая", day: "ср", title: "Лайфхаки для путешественников (тестируем рубрику)", tags: ["путешествия", "новая рубрика"], week: 3 },
+  { date: "22 мая", day: "чт", title: "История знакомства с мужем", tags: ["семья", "личное"], week: 3 },
+  { date: "23 мая", day: "пт", title: "Высшее образование (триггерная тема)", tags: ["мнение"], week: 4 },
+  { date: "24 мая", day: "сб", title: "3 страны, которые должен посетить каждый", tags: ["путешествия", "лид-магнит"], week: 4 },
+  { date: "25 мая", day: "вс", title: "5 советов, которые я бы хотела услышать в свои 20", tags: ["личное"], week: 4 },
+  { date: "26 мая", day: "пн", title: "Сколько стоит продуктовая корзина в Таиланде", tags: ["таиланд", "семья"], week: 4 },
+  { date: "27 мая", day: "вт", title: "«ТАЙНЫ ФАРМАЦЕВТИКИ»", tags: ["фарма"], week: 4 },
+  { date: "28 мая", day: "ср", title: "Как легализоваться с семьёй в Таиланде?", tags: ["таиланд", "лид-магнит"], week: 4 },
+];
+
+const tagConfig = {
+  "сериал":        { color: "#c084fc", bg: "#3b1d5e" },
+  "путешествия":   { color: "#34d399", bg: "#064e3b" },
+  "лид-магнит":    { color: "#fbbf24", bg: "#451a03" },
+  "коучинг":       { color: "#60a5fa", bg: "#1e3a5f" },
+  "фарма":         { color: "#f472b6", bg: "#500724" },
+  "таиланд":       { color: "#fb923c", bg: "#431407" },
+  "семья":         { color: "#a78bfa", bg: "#2e1065" },
+  "карусель":      { color: "#e879f9", bg: "#4a044e" },
+  "влог":          { color: "#22d3ee", bg: "#083344" },
+  "мнение":        { color: "#f87171", bg: "#450a0a" },
+  "личное":        { color: "#d1fae5", bg: "#022c22" },
+  "новая рубрика": { color: "#fef08a", bg: "#422006" },
+};
+
+const weeks = [
+  { num: 1, label: "1 неделя", dates: "4–9 мая" },
+  { num: 2, label: "2 неделя", dates: "10–15 мая" },
+  { num: 3, label: "3 неделя", dates: "16–22 мая" },
+  { num: 4, label: "4 неделя", dates: "23–28 мая" },
+];
+
+const allTags = Object.keys(tagConfig);
+
+function App() {
+  const [activeWeek, setActiveWeek] = useState(0);
+  const [activeTag, setActiveTag] = useState(null);
+
+  const filtered = posts.filter(p => {
+    const weekOk = activeWeek === 0 || p.week === activeWeek;
+    const tagOk = !activeTag || p.tags.includes(activeTag);
+    return weekOk && tagOk;
+  });
+
+  const grouped = filtered.reduce((acc, p) => {
+    if (!acc[p.date]) acc[p.date] = { day: p.day, posts: [] };
+    acc[p.date].posts.push(p);
+    return acc;
+  }, {});
+
+  const totalPosts = posts.length;
+  const leadMagnets = posts.filter(p => p.tags.includes("лид-магнит")).length;
+  const seriesEps = posts.filter(p => p.tags.includes("сериал")).length;
+
+  return (
+    <div style={{ minHeight: "100vh", background: "#0a0a0f" }}>
+      {/* Header */}
+      <div style={{
+        background: "linear-gradient(135deg, #1a0533 0%, #0f1a3d 50%, #0a2a1a 100%)",
+        borderBottom: "1px solid #2a2a3a",
+        padding: "40px 32px 32px",
+        position: "relative",
+        overflow: "hidden",
+      }}>
+        <div style={{ position:"absolute",top:-60,right:-60,width:300,height:300,background:"radial-gradient(circle, rgba(192,132,252,0.15) 0%, transparent 70%)",borderRadius:"50%" }} />
+        <div style={{ position:"absolute",bottom:-40,left:100,width:200,height:200,background:"radial-gradient(circle, rgba(52,211,153,0.1) 0%, transparent 70%)",borderRadius:"50%" }} />
+        <div style={{ position: "relative", zIndex: 1 }}>
+          <div style={{ fontSize:11,letterSpacing:4,color:"#c084fc",textTransform:"uppercase",marginBottom:8,fontFamily:"monospace" }}>
+            SMM · Контент-план · Май 2026
+          </div>
+          <h1 style={{ margin:0,fontSize:32,fontWeight:"normal",lineHeight:1.2,color:"#f5f0e8" }}>
+            Наталия Климова
+          </h1>
+          <p style={{ margin:"8px 0 0",color:"#8a8a9a",fontSize:14,fontStyle:"italic" }}>
+            Instagram · 4–28 мая 2026
+          </p>
+          <div style={{ display:"flex",gap:24,marginTop:24 }}>
+            {[
+              { label:"Всего постов", value: totalPosts },
+              { label:"Лид-магниты", value: leadMagnets },
+              { label:"Серий «ДОМ»", value: seriesEps },
+            ].map(s => (
+              <div key={s.label} style={{ textAlign:"center" }}>
+                <div style={{ fontSize:28,fontWeight:"bold",color:"#c084fc" }}>{s.value}</div>
+                <div style={{ fontSize:11,color:"#666",letterSpacing:1,textTransform:"uppercase" }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ padding:"24px 16px",maxWidth:800,margin:"0 auto" }}>
+        {/* Week filter */}
+        <div style={{ display:"flex",gap:8,marginBottom:20,flexWrap:"wrap" }}>
+          <button onClick={() => setActiveWeek(0)} style={{
+            padding:"7px 16px",borderRadius:20,border:"1px solid",
+            borderColor: activeWeek===0 ? "#c084fc" : "#2a2a3a",
+            background: activeWeek===0 ? "rgba(192,132,252,0.15)" : "transparent",
+            color: activeWeek===0 ? "#c084fc" : "#666",
+            fontSize:13,
+          }}>Все недели</button>
+          {weeks.map(w => (
+            <button key={w.num} onClick={() => setActiveWeek(w.num)} style={{
+              padding:"7px 16px",borderRadius:20,border:"1px solid",
+              borderColor: activeWeek===w.num ? "#c084fc" : "#2a2a3a",
+              background: activeWeek===w.num ? "rgba(192,132,252,0.15)" : "transparent",
+              color: activeWeek===w.num ? "#c084fc" : "#666",
+              fontSize:13,
+            }}>
+              {w.label} <span style={{ opacity:0.6 }}>{w.dates}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Tag filter */}
+        <div style={{ display:"flex",gap:6,flexWrap:"wrap",marginBottom:28 }}>
+          {allTags.map(tag => {
+            const cfg = tagConfig[tag];
+            const active = activeTag === tag;
+            return (
+              <button key={tag} onClick={() => setActiveTag(active ? null : tag)} style={{
+                padding:"4px 12px",borderRadius:12,border:"1px solid",
+                borderColor: active ? cfg.color : "#2a2a3a",
+                background: active ? cfg.bg : "transparent",
+                color: active ? cfg.color : "#555",
+                fontSize:11,letterSpacing:0.5,textTransform:"lowercase",
+              }}>{tag}</button>
+            );
+          })}
+        </div>
+
+        {/* Posts */}
+        {Object.entries(grouped).map(([date, { day, posts: dayPosts }]) => (
+          <div key={date} style={{ marginBottom:12 }}>
+            <div style={{ display:"flex",alignItems:"center",gap:12,marginBottom:8 }}>
+              <span style={{ fontSize:18,fontWeight:"bold",color:"#e8e3d8" }}>{date}</span>
+              <span style={{ fontSize:12,color:"#444",fontFamily:"monospace",textTransform:"uppercase",letterSpacing:1 }}>{day}</span>
+              <div style={{ flex:1,height:1,background:"linear-gradient(to right, #2a2a3a, transparent)" }} />
+            </div>
+            {dayPosts.map((post, i) => (
+              <div key={i} style={{
+                background:"linear-gradient(135deg, #12121e 0%, #0e1520 100%)",
+                border:"1px solid #1e1e2e",
+                borderRadius:12,
+                padding:"14px 18px",
+                marginBottom:8,
+                position:"relative",
+                overflow:"hidden",
+              }}>
+                <div style={{
+                  position:"absolute",left:0,top:0,bottom:0,width:3,
+                  background: post.tags[0] ? (tagConfig[post.tags[0]]?.color || "#444") : "#444",
+                  borderRadius:"3px 0 0 3px",opacity:0.7,
+                }} />
+                <div style={{ paddingLeft:8 }}>
+                  <div style={{ fontSize:15,color:"#e8e3d8",marginBottom: post.note||post.tags.length ? 6 : 0,lineHeight:1.4 }}>
+                    {post.title}
+                  </div>
+                  {post.note && (
+                    <div style={{ fontSize:12,color:"#fbbf24",fontStyle:"italic",marginBottom:8,opacity:0.85 }}>
+                      ✦ {post.note}
+                    </div>
+                  )}
+                  <div style={{ display:"flex",gap:6,flexWrap:"wrap" }}>
+                    {post.tags.map(tag => {
+                      const cfg = tagConfig[tag] || { color:"#888",bg:"#222" };
+                      return (
+                        <span key={tag} style={{
+                          padding:"2px 8px",borderRadius:8,
+                          background:cfg.bg,color:cfg.color,
+                          fontSize:10,letterSpacing:0.5,
+                          border:`1px solid ${cfg.color}22`,
+                        }}>{tag}</span>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+
+        {Object.keys(grouped).length === 0 && (
+          <div style={{ textAlign:"center",padding:"60px 0",color:"#444" }}>
+            Нет постов по выбранным фильтрам
+          </div>
+        )}
+
+        <div style={{ marginTop:40,padding:"20px 0",borderTop:"1px solid #1a1a2a",textAlign:"center" }}>
+          <p style={{ color:"#333",fontSize:12,letterSpacing:1,fontFamily:"monospace" }}>
+            ПОДГОТОВЛЕНО · МАЙ 2026
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
